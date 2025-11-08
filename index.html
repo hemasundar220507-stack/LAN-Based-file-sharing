@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photo Upload & Download</title>
+</head>
+<body>
+    <h1>Upload a Photo</h1>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h2>Uploaded Photos</h2>
+    <ul>
+        {% for file in files %}
+            <li>
+                {{ file }} -
+                <a href="{{ url_for('download', filename=file) }}">Download</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
